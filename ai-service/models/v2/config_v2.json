@@ -1,0 +1,20 @@
+{
+  "img_size": 256,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "T_coarse": 1.0706125497817993,
+  "T_fine": 1.0571141242980957,
+  "conf_thr": 0.7,
+  "mass_thr": 0.1,
+  "fine_thr": 0.35,
+  "weights": "best_twohead.pt",
+  "architecture": "efficientnet_v2_s, backbone partag\u00e9, 2 t\u00eates (cat\u00e9gorie + maladie), flip TTA"
+}

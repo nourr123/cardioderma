@@ -1,0 +1,1200 @@
+{
+  "coarse": [
+    "Acne and Rosacea Photos",
+    "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+    "Atopic Dermatitis Photos",
+    "Bullous Disease Photos",
+    "Cellulitis Impetigo and other Bacterial Infections",
+    "Eczema Photos",
+    "Exanthems and Drug Eruptions",
+    "Hair Loss Photos Alopecia and other Hair Diseases",
+    "Herpes HPV and other STDs Photos",
+    "Light Diseases and Disorders of Pigmentation",
+    "Lupus and other Connective Tissue diseases",
+    "Melanoma Skin Cancer Nevi and Moles",
+    "Nail Fungus and other Nail Disease",
+    "Poison Ivy Photos and other Contact Dermatitis",
+    "Psoriasis pictures Lichen Planus and related diseases",
+    "Scabies Lyme Disease and other Infestations and Bites",
+    "Seborrheic Keratoses and other Benign Tumors",
+    "Systemic Disease",
+    "Tinea Ringworm Candidiasis and other Fungal Infections",
+    "Urticaria Hives",
+    "Vascular Tumors",
+    "Vasculitis Photos",
+    "Warts Molluscum and other Viral Infections"
+  ],
+  "fine": [
+    [
+      "Acne and Rosacea Photos",
+      "acne-closed-comedo"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "acne-cystic"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "acne-excoriated"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "acne-open-comedo"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "acne-pustular"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "autres"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "hidradenitis-suppurativa"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "perioral-dermatitis"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "rosacea"
+    ],
+    [
+      "Acne and Rosacea Photos",
+      "rosacea-nose"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "actinic-cheilitis-sq-cell-lip"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "actinic-keratosis-5fu"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "actinic-keratosis-face"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "actinic-keratosis-hand"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "actinic-keratosis-lesion"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "autres"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "basal-cell-carcinoma-ear"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "basal-cell-carcinoma-face"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "basal-cell-carcinoma-lesion"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "basal-cell-carcinoma-lid"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "basal-cell-carcinoma-lip"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "basal-cell-carcinoma-nose"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "basal-cell-carcinoma-pigmented"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "basal-cell-carcinoma-superficial"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "bowens-disease"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "ctcl"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "cutaneous-horn"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "granulation-tissue"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "metastasis"
+    ],
+    [
+      "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions",
+      "squamous-cell-carcinoma-ear"
+    ],
+    [
+      "Atopic Dermatitis Photos",
+      "05atopic"
+    ],
+    [
+      "Atopic Dermatitis Photos",
+      "05keratosispilaris"
+    ],
+    [
+      "Atopic Dermatitis Photos",
+      "autres"
+    ],
+    [
+      "Bullous Disease Photos",
+      "autres"
+    ],
+    [
+      "Bullous Disease Photos",
+      "benign-familial-chronic-pemphigus"
+    ],
+    [
+      "Bullous Disease Photos",
+      "bullous-pemphigoid"
+    ],
+    [
+      "Bullous Disease Photos",
+      "dariers-disease"
+    ],
+    [
+      "Bullous Disease Photos",
+      "dermatitis-herpetiformis"
+    ],
+    [
+      "Bullous Disease Photos",
+      "epidermolysis-bullosa"
+    ],
+    [
+      "Bullous Disease Photos",
+      "grovers-disease"
+    ],
+    [
+      "Bullous Disease Photos",
+      "pemphigus"
+    ],
+    [
+      "Bullous Disease Photos",
+      "pemphigus-foliaceous"
+    ],
+    [
+      "Cellulitis Impetigo and other Bacterial Infections",
+      "autres"
+    ],
+    [
+      "Cellulitis Impetigo and other Bacterial Infections",
+      "impetigo"
+    ],
+    [
+      "Cellulitis Impetigo and other Bacterial Infections",
+      "staphylococcal-folliculitis"
+    ],
+    [
+      "Eczema Photos",
+      "autres"
+    ],
+    [
+      "Eczema Photos",
+      "chapped-fissured-feet"
+    ],
+    [
+      "Eczema Photos",
+      "dyshidrosis"
+    ],
+    [
+      "Eczema Photos",
+      "eczema-asteatotic"
+    ],
+    [
+      "Eczema Photos",
+      "eczema-chronic"
+    ],
+    [
+      "Eczema Photos",
+      "eczema-fingertips"
+    ],
+    [
+      "Eczema Photos",
+      "eczema-foot"
+    ],
+    [
+      "Eczema Photos",
+      "eczema-hand"
+    ],
+    [
+      "Eczema Photos",
+      "eczema-nummular"
+    ],
+    [
+      "Eczema Photos",
+      "eczema-subacute"
+    ],
+    [
+      "Eczema Photos",
+      "eczema-trunk-generalized"
+    ],
+    [
+      "Eczema Photos",
+      "keratolysis-exfoliativa"
+    ],
+    [
+      "Eczema Photos",
+      "lichen-simplex-chronicus"
+    ],
+    [
+      "Eczema Photos",
+      "neurotic-excoriations"
+    ],
+    [
+      "Eczema Photos",
+      "pompholyx"
+    ],
+    [
+      "Eczema Photos",
+      "prurigo-nodularis"
+    ],
+    [
+      "Eczema Photos",
+      "stasis-dermatitis"
+    ],
+    [
+      "Exanthems and Drug Eruptions",
+      "autres"
+    ],
+    [
+      "Exanthems and Drug Eruptions",
+      "drug-eruptions"
+    ],
+    [
+      "Exanthems and Drug Eruptions",
+      "erythema-infectiosum"
+    ],
+    [
+      "Exanthems and Drug Eruptions",
+      "fixed-drug-eruption"
+    ],
+    [
+      "Exanthems and Drug Eruptions",
+      "kawasaki-syndrome"
+    ],
+    [
+      "Exanthems and Drug Eruptions",
+      "scarlet-fever"
+    ],
+    [
+      "Exanthems and Drug Eruptions",
+      "viral-exanthems"
+    ],
+    [
+      "Hair Loss Photos Alopecia and other Hair Diseases",
+      "acne-keloidalis"
+    ],
+    [
+      "Hair Loss Photos Alopecia and other Hair Diseases",
+      "alopecia-areata"
+    ],
+    [
+      "Hair Loss Photos Alopecia and other Hair Diseases",
+      "autres"
+    ],
+    [
+      "Herpes HPV and other STDs Photos",
+      "aids"
+    ],
+    [
+      "Herpes HPV and other STDs Photos",
+      "autres"
+    ],
+    [
+      "Herpes HPV and other STDs Photos",
+      "genital-warts"
+    ],
+    [
+      "Herpes HPV and other STDs Photos",
+      "herpes-type-2-primary"
+    ],
+    [
+      "Herpes HPV and other STDs Photos",
+      "herpes-type-2-recurrent"
+    ],
+    [
+      "Herpes HPV and other STDs Photos",
+      "molluscum-contagiosum"
+    ],
+    [
+      "Light Diseases and Disorders of Pigmentation",
+      "autres"
+    ],
+    [
+      "Light Diseases and Disorders of Pigmentation",
+      "lentigo-adults"
+    ],
+    [
+      "Light Diseases and Disorders of Pigmentation",
+      "melasma"
+    ],
+    [
+      "Light Diseases and Disorders of Pigmentation",
+      "phototoxic-reactions"
+    ],
+    [
+      "Light Diseases and Disorders of Pigmentation",
+      "polymorphous-light-eruption"
+    ],
+    [
+      "Light Diseases and Disorders of Pigmentation",
+      "porphyrias"
+    ],
+    [
+      "Light Diseases and Disorders of Pigmentation",
+      "sun-damaged-skin"
+    ],
+    [
+      "Light Diseases and Disorders of Pigmentation",
+      "vitiligo"
+    ],
+    [
+      "Lupus and other Connective Tissue diseases",
+      "autres"
+    ],
+    [
+      "Lupus and other Connective Tissue diseases",
+      "chilblains-perniosis"
+    ],
+    [
+      "Lupus and other Connective Tissue diseases",
+      "crest-syndrome"
+    ],
+    [
+      "Lupus and other Connective Tissue diseases",
+      "dermatomyositis"
+    ],
+    [
+      "Lupus and other Connective Tissue diseases",
+      "lupus-acute"
+    ],
+    [
+      "Lupus and other Connective Tissue diseases",
+      "lupus-chronic-cutaneous"
+    ],
+    [
+      "Lupus and other Connective Tissue diseases",
+      "morphea"
+    ],
+    [
+      "Lupus and other Connective Tissue diseases",
+      "scleroderma"
+    ],
+    [
+      "Melanoma Skin Cancer Nevi and Moles",
+      "atypical-nevi"
+    ],
+    [
+      "Melanoma Skin Cancer Nevi and Moles",
+      "atypical-nevi-dermoscopy"
+    ],
+    [
+      "Melanoma Skin Cancer Nevi and Moles",
+      "autres"
+    ],
+    [
+      "Melanoma Skin Cancer Nevi and Moles",
+      "congenital-nevus"
+    ],
+    [
+      "Melanoma Skin Cancer Nevi and Moles",
+      "malignant-melanoma"
+    ],
+    [
+      "Melanoma Skin Cancer Nevi and Moles",
+      "melanocytic-nevi"
+    ],
+    [
+      "Melanoma Skin Cancer Nevi and Moles",
+      "nevus-spilus"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "alopecia-areata"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "autres"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "chronic-paronychia"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "distal-subungual-onychomycosis"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "habit-tic-deformity"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "lichen-planus"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "median-nail-dystrophy"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "mucous-cyst"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "onycholysis"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "pseudomonas"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "psoriasis"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "ridging-beading"
+    ],
+    [
+      "Nail Fungus and other Nail Disease",
+      "trauma"
+    ],
+    [
+      "Poison Ivy Photos and other Contact Dermatitis",
+      "allergic-contact-dermatitis"
+    ],
+    [
+      "Poison Ivy Photos and other Contact Dermatitis",
+      "autres"
+    ],
+    [
+      "Poison Ivy Photos and other Contact Dermatitis",
+      "patch-testing"
+    ],
+    [
+      "Poison Ivy Photos and other Contact Dermatitis",
+      "rhus-dermatitis"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "autres"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "lichen-planus"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "lichen-planus-oral"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "lichen-sclerosis-vulva"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "lichen-sclerosus-penis"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "lichen-sclerosus-skin"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "pityriasis-lichenoides"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "pityriasis-rosea"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "pityriasis-rubra-pilaris"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-chronic-plaque"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-erythrodermic"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-guttate"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-hand"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-inversus"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-nails"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-palms-soles"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-pustular-generalized"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "psoriasis-scalp"
+    ],
+    [
+      "Psoriasis pictures Lichen Planus and related diseases",
+      "seborrheic-dermatitis"
+    ],
+    [
+      "Scabies Lyme Disease and other Infestations and Bites",
+      "autres"
+    ],
+    [
+      "Scabies Lyme Disease and other Infestations and Bites",
+      "biting-insects"
+    ],
+    [
+      "Scabies Lyme Disease and other Infestations and Bites",
+      "cutaneous-larva-migrans"
+    ],
+    [
+      "Scabies Lyme Disease and other Infestations and Bites",
+      "pubic-lice"
+    ],
+    [
+      "Scabies Lyme Disease and other Infestations and Bites",
+      "scabies"
+    ],
+    [
+      "Scabies Lyme Disease and other Infestations and Bites",
+      "spider-bite"
+    ],
+    [
+      "Scabies Lyme Disease and other Infestations and Bites",
+      "tick-bite"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "autres"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "chondrodermatitis-nodularis"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "dermatofibroma"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "epidermal-cyst"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "epidermal-nevus"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "keloids"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "keratoacanthoma"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "nevus-sebaceous"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "pilar-cyst"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "porokeratosis"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "sebaceous-hyperplasia"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "seborrheic-keratoses-ruff"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "seborrheic-keratoses-smooth"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "seborrheic-keratosis-irritated"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "skin-tags-polyps"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "stucco-keratoses"
+    ],
+    [
+      "Seborrheic Keratoses and other Benign Tumors",
+      "syringoma"
+    ],
+    [
+      "Systemic Disease",
+      "acanthosis-nigricans"
+    ],
+    [
+      "Systemic Disease",
+      "amyloidosis"
+    ],
+    [
+      "Systemic Disease",
+      "autres"
+    ],
+    [
+      "Systemic Disease",
+      "granuloma-annulare"
+    ],
+    [
+      "Systemic Disease",
+      "necrobiosis-lipoidica"
+    ],
+    [
+      "Systemic Disease",
+      "neurofibromatosis"
+    ],
+    [
+      "Systemic Disease",
+      "tuberous-sclerosis"
+    ],
+    [
+      "Systemic Disease",
+      "xanthomas"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "autres"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "candida-penis"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "candidiasis-large-skin-folds"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "erosio-interdigitalis-blastomycetica"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "intertrigo"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "perleche"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-body"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-face"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-foot-dorsum"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-foot-plantar"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-foot-webs"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-groin"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-hand-dorsum"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-incognito"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-laboratory"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-palm"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-primary-lesion"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-scalp"
+    ],
+    [
+      "Tinea Ringworm Candidiasis and other Fungal Infections",
+      "tinea-versicolor"
+    ],
+    [
+      "Urticaria Hives",
+      "autres"
+    ],
+    [
+      "Urticaria Hives",
+      "dermagraphism"
+    ],
+    [
+      "Urticaria Hives",
+      "hives-urticaria-acute"
+    ],
+    [
+      "Urticaria Hives",
+      "puppp"
+    ],
+    [
+      "Vascular Tumors",
+      "angiokeratomas"
+    ],
+    [
+      "Vascular Tumors",
+      "autres"
+    ],
+    [
+      "Vascular Tumors",
+      "hemangioma"
+    ],
+    [
+      "Vascular Tumors",
+      "hemangioma-infancy"
+    ],
+    [
+      "Vascular Tumors",
+      "kaposi-sarcoma"
+    ],
+    [
+      "Vascular Tumors",
+      "pyogenic-granuloma"
+    ],
+    [
+      "Vascular Tumors",
+      "telangiectasias"
+    ],
+    [
+      "Vascular Tumors",
+      "venous-lake"
+    ],
+    [
+      "Vascular Tumors",
+      "venous-malformations"
+    ],
+    [
+      "Vasculitis Photos",
+      "autres"
+    ],
+    [
+      "Vasculitis Photos",
+      "erythema-multiforme"
+    ],
+    [
+      "Vasculitis Photos",
+      "erythema-nodosum"
+    ],
+    [
+      "Vasculitis Photos",
+      "schamberg-disease"
+    ],
+    [
+      "Vasculitis Photos",
+      "vasculitis"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "autres"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "corns"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "eczema-herpeticum"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "herpes-buttocks"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "herpes-cutaneous"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "herpes-simplex"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "herpes-type-1-primary"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "herpes-type-1-recurrent"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "herpes-zoster"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "molluscum-contagiosum"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "varicella"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "warts"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "warts-common"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "warts-cryotherapy"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "warts-digitate"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "warts-flat"
+    ],
+    [
+      "Warts Molluscum and other Viral Infections",
+      "warts-plantar"
+    ]
+  ],
+  "fine_parent": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    13,
+    13,
+    13,
+    13,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    17,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    19,
+    19,
+    19,
+    19,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    21,
+    21,
+    21,
+    21,
+    21,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+  ],
+  "fr_coarse": {
+    "Acne and Rosacea Photos": "Acné et rosacée",
+    "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions": "Kératose actinique, carcinome basocellulaire et autres lésions malignes",
+    "Atopic Dermatitis Photos": "Dermatite atopique",
+    "Bullous Disease Photos": "Maladies bulleuses",
+    "Cellulitis Impetigo and other Bacterial Infections": "Cellulite, impétigo et autres infections bactériennes",
+    "Eczema Photos": "Eczéma",
+    "Exanthems and Drug Eruptions": "Exanthèmes et éruptions médicamenteuses",
+    "Hair Loss Photos Alopecia and other Hair Diseases": "Alopécie et maladies des cheveux",
+    "Herpes HPV and other STDs Photos": "Herpès, HPV et autres IST",
+    "Light Diseases and Disorders of Pigmentation": "Maladies de la lumière et troubles de la pigmentation",
+    "Lupus and other Connective Tissue diseases": "Lupus et connectivites",
+    "Melanoma Skin Cancer Nevi and Moles": "Mélanome, nævus et grains de beauté",
+    "Nail Fungus and other Nail Disease": "Maladies des ongles",
+    "Poison Ivy Photos and other Contact Dermatitis": "Dermatite de contact",
+    "Psoriasis pictures Lichen Planus and related diseases": "Psoriasis, lichen plan et apparentés",
+    "Scabies Lyme Disease and other Infestations and Bites": "Gale, maladie de Lyme, piqûres et infestations",
+    "Seborrheic Keratoses and other Benign Tumors": "Kératoses séborrhéiques et tumeurs bénignes",
+    "Systemic Disease": "Maladies systémiques",
+    "Tinea Ringworm Candidiasis and other Fungal Infections": "Teignes, candidoses et autres mycoses",
+    "Urticaria Hives": "Urticaire",
+    "Vascular Tumors": "Tumeurs vasculaires",
+    "Vasculitis Photos": "Vascularites",
+    "Warts Molluscum and other Viral Infections": "Verrues, molluscum et autres infections virales"
+  },
+  "fr_fine": {
+    "acne-infantile": "Acné infantile",
+    "acne-excoriated": "Acné excoriée"
+  },
+  "tier": {
+    "Acne and Rosacea Photos": 0,
+    "Atopic Dermatitis Photos": 0,
+    "Eczema Photos": 0,
+    "Poison Ivy Photos and other Contact Dermatitis": 0,
+    "Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions": 2,
+    "Bullous Disease Photos": 2,
+    "Cellulitis Impetigo and other Bacterial Infections": 2,
+    "Exanthems and Drug Eruptions": 2,
+    "Lupus and other Connective Tissue diseases": 2,
+    "Melanoma Skin Cancer Nevi and Moles": 2,
+    "Scabies Lyme Disease and other Infestations and Bites": 2,
+    "Systemic Disease": 2,
+    "Vascular Tumors": 2,
+    "Vasculitis Photos": 2,
+    "Hair Loss Photos Alopecia and other Hair Diseases": 1,
+    "Herpes HPV and other STDs Photos": 1,
+    "Light Diseases and Disorders of Pigmentation": 1,
+    "Nail Fungus and other Nail Disease": 1,
+    "Psoriasis pictures Lichen Planus and related diseases": 1,
+    "Seborrheic Keratoses and other Benign Tumors": 1,
+    "Tinea Ringworm Candidiasis and other Fungal Infections": 1,
+    "Urticaria Hives": 1,
+    "Warts Molluscum and other Viral Infections": 1
+  }
+}
