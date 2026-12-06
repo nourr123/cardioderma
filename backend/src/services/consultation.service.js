@@ -303,7 +303,7 @@ const createMessage = async (conv, user, { type = "text", text, opinion, appoint
       $set: { lastMessage: { text, sender: user._id, createdAt: message.createdAt } },
       $inc: { [`unread.${other}`]: 1 },
     },
-    { new: true }
+    { returnDocument: "after" }
   )
     .populate("patient", "nom prenom")
     .populate("medecin", "nom prenom specialite");

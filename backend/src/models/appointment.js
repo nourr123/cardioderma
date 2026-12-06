@@ -22,6 +22,19 @@ const appointmentSchema = new mongoose.Schema(
     },
     respondedAt: { type: Date },
     cancelledBy: { type: String, enum: ["patient", "medecin"] },
+
+    // Paiement de la consultation. price = tarif du médecin au moment de la proposition (en DT, 0 = gratuit).
+    // Les anciens rendez-vous (sans prix) sont considérés comme gratuits.
+    price: { type: Number, default: 0, min: 0 },
+    paymentStatus: {
+      type: String,
+      enum: ["none", "unpaid", "paid", "refunded", "refund_failed"],
+      default: "none",
+    },
+    stripeSessionId: { type: String, default: "" },
+    stripePaymentIntentId: { type: String, default: "" },
+    paidAt: { type: Date },
+    refundedAt: { type: Date },
   },
   { timestamps: true }
 );

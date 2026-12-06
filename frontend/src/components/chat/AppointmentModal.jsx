@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CalendarPlus, Loader2, X } from "lucide-react";
 import { toLocalInput } from "./format";
+import { doctorApi } from "../../services/doctorApi";
 
 const DURATIONS = [15, 30, 45, 60];
 const MIN_LEAD_MIN = 15; // le serveur exige au moins 10 minutes
@@ -14,6 +15,11 @@ export default function AppointmentModal({ role, onClose, onSubmit }) {
   const [error, setError] = useState("");
 
   const doctor = role === "medecin";
+  const [tarif, setTarif] = useState(null);
+
+  useEffect(() => {
+    if (doctor) doctorApi.getSettings().then((s) => setTarif(s.tarifDT)).catch(() => {});
+  }, [doctor]);
   const min = toLocalInput(new Date(Date.now() + MIN_LEAD_MIN * 60 * 1000));
 
   useEffect(() => {
@@ -74,6 +80,18 @@ export default function AppointmentModal({ role, onClose, onSubmit }) {
             ? "Le patient pourra accepter ou refuser ce créneau."
             : "Le médecin pourra accepter ou refuser ce créneau."}
         </p>
+
+        {doctor && tarif !== null && (
+          <p className="mt-4 rounded-xl bg-brand-50 px-4 py-2.5 text-xs text-brand-900/70">
+            {tarif > 0 ? (
+              <>
+                Tarif de la consultation : <b>{tarif} DT</b>. Le patient la règle après avoir accepté le créneau (modifiable dans « Mon espace »).
+              </>
+            ) : (
+              <>Consultation gratuite (tarif à 0 DT). Aucun paiement ne sera demandé.</>
+            )}
+          </p>
+        )}
 
         <label className="mt-5 block">
           <span className="text-sm font-semibold">Date et heure</span>

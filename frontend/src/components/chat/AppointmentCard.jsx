@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, Check, Clock, Loader2, Video, X } from "lucide-react";
+import { CalendarDays, Check, Clock, CreditCard, Loader2, Video, X } from "lucide-react";
+import { appointmentApi } from "../../services/appointmentApi";
 import { APPOINTMENT_STATUS, fmtDateTime, personName } from "./format";
 
 // Boutons disponibles selon le statut et le rôle de la personne connectée.
@@ -28,13 +29,72 @@ export function appointmentActions(appointment, role) {
 const OPENS_BEFORE_MS = 10 * 60 * 1000; // doit rester identique au serveur
 const CLOSES_AFTER_MS = 30 * 60 * 1000;
 
+// Consultation gratuite ou déjà réglée : la salle vidéo peut s'ouvrir
+export const isSettled = (a) => !(a.price > 0) || a.paymentStatus === "paid";
+
 // La salle vidéo est ouverte 10 min avant l'heure et jusqu'à 30 min après la fin prévue
 export const canJoinCall = (a, now = Date.now()) =>
   a.status === "confirme" &&
+  isSettled(a) &&
   now >= new Date(a.startsAt).getTime() - OPENS_BEFORE_MS &&
   now <= new Date(a.endsAt).getTime() + CLOSES_AFTER_MS;
 
-export function JoinCallButton({ appointment }) {
+const dt = (n) => `${Number(n).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} DT`;
+
+// État du paiement d'un rendez-vous (rien à afficher pour un rendez-vous refusé ou expiré non payé)
+export function PaymentBadge({ appointment: a }) {
+  let label = null;
+  let tone = "bg-gray-100 text-gray-600";
+
+  if (!(a.price > 0)) {
+    label = "Gratuit";
+    tone = "bg-brand-50 text-brand-700";
+  } else if (a.paymentStatus === "paid") {
+    label = a.status === "annule" ? `${dt(a.price)} · non remboursé` : `${dt(a.price)} · payé`;
+    tone = a.status === "annule" ? "bg-gray-100 text-gray-600" : "bg-emerald-50 text-emerald-700";
+  } else if (a.paymentStatus === "refunded") {
+    label = `${dt(a.price)} · remboursé`;
+    tone = "bg-brand-50 text-brand-700";
+  } else if (a.paymentStatus === "refund_failed") {
+    label = `${dt(a.price)} · remboursement en cours`;
+    tone = "bg-amber-50 text-amber-700";
+  } else if (a.status === "propose" || a.status === "confirme") {
+    label = `${dt(a.price)} · à régler`;
+    tone = "bg-amber-50 text-amber-700";
+  }
+  if (!label) return null;
+
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${tone}`}>{label}</span>;
+}
+
+// Le patient est envoyé sur la page de paiement sécurisée de Stripe
+export function PayButton({ appointment }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const pay = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      window.location.href = await appointmentApi.pay(appointment.id);
+    } catch (e) {
+      setError(e.message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <span className="inline-flex flex-col items-start gap-1">
+      <button type="button" onClick={pay} disabled={busy} className="btn-primary !px-4 !py-2 !text-xs">
+        {busy ? <Loader2 size={14} className="animate-spin" /> : <CreditCard size={14} />}
+        Payer {dt(appointment.price)}
+      </button>
+      {error && <span className="text-xs font-medium text-coral">{error}</span>}
+    </span>
+  );
+}
+
+export function JoinCallButton({ appointment, role }) {
   const [, tick] = useState(0);
   useEffect(() => {
     const t = setInterval(() => tick((n) => n + 1), 15000); // le bouton s'active tout seul
@@ -42,6 +102,17 @@ export function JoinCallButton({ appointment }) {
   }, []);
 
   if (appointment.status !== "confirme") return null;
+
+  // Consultation payante non réglée : le patient paie, le médecin attend
+  if (!isSettled(appointment)) {
+    if (new Date(appointment.endsAt) < new Date()) return null;
+    return role === "patient" ? (
+      <PayButton appointment={appointment} />
+    ) : (
+      <span className="text-xs text-brand-900/50">En attente du paiement du patient.</span>
+    );
+  }
+
   if (!canJoinCall(appointment)) {
     return Date.now() < new Date(appointment.startsAt).getTime() ? (
       <span className="text-xs text-brand-900/50">La salle vidéo ouvre 10 min avant l'heure.</span>
@@ -109,6 +180,9 @@ export default function AppointmentCard({ appointment, role, onAct, busy }) {
           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-brand-900/55">
             <Clock size={12} /> {appointment.durationMin} min · {proposer}
           </p>
+          <p className="mt-1.5">
+            <PaymentBadge appointment={appointment} />
+          </p>
           {appointment.note && (
             <p className="mt-2 rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-900/70">{appointment.note}</p>
           )}
@@ -118,7 +192,7 @@ export default function AppointmentCard({ appointment, role, onAct, busy }) {
 
       {(appointmentActions(appointment, role).length > 0 || appointment.status === "confirme") && (
         <div className="flex flex-wrap items-center gap-2 border-t border-brand-100 bg-brand-50/40 px-4 py-3">
-          <JoinCallButton appointment={appointment} />
+          <JoinCallButton appointment={appointment} role={role} />
           <AppointmentActions appointment={appointment} role={role} onAct={onAct} busy={busy} />
         </div>
       )}

@@ -42,16 +42,22 @@ router.post("/analyze", protect, upload.single("image"), async (req, res) => {
       timeout: 60000,
     });
 
-    // Le modèle recommande une consultation ("Confiance faible : avis médical recommandé"
-    // ou "Pathologie nécessitant un avis médical") : on délivre un jeton signé, valable
-    // 30 min, qui autorise ce patient à ouvrir une conversation avec un médecin.
-    // Sans ce jeton, impossible de contacter un médecin : le client ne peut pas le falsifier.
+    // Le patient peut toujours échanger avec un médecin, même si le cas paraît simple.
+    // Pour chaque analyse, on délivre un jeton signé (30 min) qui autorise CE patient à ouvrir
+    // une conversation à propos de CETTE analyse. Sans ce jeton, impossible de contacter un
+    // médecin : le client ne peut pas le falsifier. Quand l'IA recommande une consultation
+    // ("Confiance faible : avis médical recommandé" / "Pathologie nécessitant un avis médical"),
+    // le cas apparaît en plus dans la liste « À traiter » du médecin.
     const consultation = data.recommendation === "consultation";
 
-    // La photo n'est conservée QUE dans ce cas : elle servira au médecin.
+    // La photo est conservée pour TOUTE analyse : elle sert au médecin si le patient le consulte.
+    // Mettre à false pour ne la garder que lorsque l'IA recommande une consultation
+    // (le médecin n'aura alors pas la photo des cas simples).
+    const KEEP_PHOTO_ALWAYS = true;
+
     // Nom généré par le serveur (jamais celui du client) : pas de traversée de dossier.
     let image;
-    if (consultation) {
+    if (KEEP_PHOTO_ALWAYS || consultation) {
       image = `${crypto.randomUUID()}.${EXT[req.file.mimetype]}`;
       try {
         await fs.promises.mkdir(dermaDir, { recursive: true });
@@ -62,7 +68,7 @@ router.post("/analyze", protect, upload.single("image"), async (req, res) => {
       }
     }
 
-    // Historique : TOUTE analyse est enregistrée (sans la photo si le cas est simple).
+    // Historique : TOUTE analyse est enregistrée.
     // Un échec ici ne bloque pas l'analyse : le patient reçoit quand même son résultat.
     let analysis = null;
     try {
@@ -71,21 +77,19 @@ router.post("/analyze", protect, upload.single("image"), async (req, res) => {
       console.error("Erreur enregistrement de l'analyse :", e);
     }
 
-    if (consultation) {
-      data.referralToken = jwt.sign(
-        {
-          type: "derma-referral",
-          uid: String(req.user._id),
-          analysisId: analysis ? String(analysis._id) : undefined,
-          prediction: data.prediction,
-          confidence: data.confidence,
-          reason: data.reason,
-          image,
-        },
-        process.env.JWT_SECRET,
-        { expiresIn: "30m", jwtid: crypto.randomUUID() }
-      );
-    }
+    data.referralToken = jwt.sign(
+      {
+        type: "derma-referral",
+        uid: String(req.user._id),
+        analysisId: analysis ? String(analysis._id) : undefined,
+        prediction: data.prediction,
+        confidence: data.confidence,
+        reason: data.reason,
+        image,
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: "30m", jwtid: crypto.randomUUID() }
+    );
 
     res.json(data);
   } catch (err) {

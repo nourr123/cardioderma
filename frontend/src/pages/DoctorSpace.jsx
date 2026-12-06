@@ -4,6 +4,7 @@ import {
   CalendarCheck,
   CalendarDays,
   ClipboardList,
+  Coins,
   FolderOpen,
   MessageSquare,
   Search,
@@ -70,6 +71,93 @@ function Panel({ title, icon: Icon, count, children }) {
 const Empty = ({ children }) => (
   <p className="rounded-2xl bg-brand-50 px-4 py-6 text-center text-sm text-brand-900/55">{children}</p>
 );
+
+// Tarif de consultation : le patient le règle après avoir accepté un rendez-vous
+function TariffCard({ stats }) {
+  const [tarif, setTarif] = useState("");
+  const [saved, setSaved] = useState(null); // { tarifDT, isDefault }
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState({ type: "", text: "" });
+
+  useEffect(() => {
+    doctorApi
+      .getSettings()
+      .then((s) => {
+        setSaved(s);
+        setTarif(String(s.tarifDT));
+      })
+      .catch((e) => setMsg({ type: "error", text: e.message }));
+  }, []);
+
+  const save = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setMsg({ type: "", text: "" });
+    try {
+      const s = await doctorApi.saveTarif(tarif);
+      setSaved(s);
+      setTarif(String(s.tarifDT));
+      setMsg({ type: "ok", text: "Tarif enregistré. Il s'applique aux prochains rendez-vous que vous proposez." });
+    } catch (err) {
+      setMsg({ type: "error", text: err.message });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl border border-brand-100 bg-white p-5 shadow-sm">
+      <div className="flex items-center gap-3">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
+          <Coins size={20} />
+        </span>
+        <div>
+          <p className="font-heading text-lg font-extrabold">Ma consultation</p>
+          <p className="text-xs text-brand-900/55">
+            {saved?.isDefault ? "Tarif par défaut : définissez le vôtre." : "Réglée par le patient après acceptation du rendez-vous."}
+          </p>
+        </div>
+      </div>
+
+      <form onSubmit={save} className="flex items-end gap-2">
+        <label className="block">
+          <span className="text-xs font-semibold text-brand-900/60">Tarif (DT) · 0 = gratuit</span>
+          <input
+            type="number"
+            min="0"
+            max="1000"
+            step="0.5"
+            value={tarif}
+            onChange={(e) => setTarif(e.target.value)}
+            className="input mt-1 !w-32"
+            disabled={!saved}
+          />
+        </label>
+        <button type="submit" disabled={busy || !saved} className="btn-primary !px-4 !py-2.5 !text-sm">
+          {busy ? "…" : "Enregistrer"}
+        </button>
+      </form>
+
+      <div className="ml-auto text-right">
+        <p className="font-heading text-2xl font-extrabold">{Number(stats.revenue || 0).toLocaleString("fr-FR")} DT</p>
+        <p className="text-xs text-brand-900/55">
+          encaissés · {stats.paidConsultations || 0} consultation{stats.paidConsultations > 1 ? "s" : ""} payée
+          {stats.paidConsultations > 1 ? "s" : ""}
+        </p>
+      </div>
+
+      {msg.text && (
+        <p
+          className={`basis-full rounded-xl px-4 py-2.5 text-sm font-medium ${
+            msg.type === "error" ? "bg-coral-soft text-coral" : "bg-emerald-50 text-emerald-700"
+          }`}
+        >
+          {msg.text}
+        </p>
+      )}
+    </section>
+  );
+}
 
 export default function DoctorSpace() {
   const user = readUser();
@@ -144,6 +232,8 @@ export default function DoctorSpace() {
               <Stat icon={Users} label="Patients suivis" value={data.stats.patients} />
             </div>
 
+            <TariffCard stats={data.stats} />
+
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
               <Panel title="À traiter" icon={Stethoscope} count={data.toTreat.length}>
                 {data.toTreat.length === 0 ? (
@@ -191,7 +281,7 @@ export default function DoctorSpace() {
                           <AppointmentStatusBadge status={a.status} />
                         </div>
                         <div className="mt-2 flex flex-wrap items-center gap-2">
-                          <JoinCallButton appointment={a} />
+                          <JoinCallButton appointment={a} role="medecin" />
                           <Link
                             to={`/messages/${a.conversation}`}
                             className="ml-auto text-xs font-semibold text-brand-700 hover:underline"

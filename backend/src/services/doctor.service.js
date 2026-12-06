@@ -1,6 +1,7 @@
 const Conversation = require("../models/conversation");
 const Message = require("../models/message");
 const Analysis = require("../models/analysis");
+const Appointment = require("../models/appointment");
 const ApiError = require("../utils/ApiError");
 const appointments = require("./appointment.service");
 const { sid } = require("./consultation.service");
@@ -64,6 +65,10 @@ const dashboard = async (user) => {
   patients.sort((a, b) => t(b.lastActivity) - t(a.lastActivity));
   toTreat.sort((a, b) => t(a.waitingSince) - t(b.waitingSince)); // le plus ancien d'abord
 
+  // Encaissements : consultations payées et non remboursées
+  const paid = await Appointment.find({ medecin: user._id, paymentStatus: "paid" });
+  const revenue = Math.round(paid.reduce((n, a) => n + (a.price || 0), 0) * 100) / 100;
+
   const today = dayKey(Date.now());
   return {
     stats: {
@@ -71,6 +76,8 @@ const dashboard = async (user) => {
       toTreat: toTreat.length,
       appointmentsToday: upcoming.filter((a) => a.status === "confirme" && dayKey(a.startsAt) === today).length,
       patients: patients.length,
+      revenue,
+      paidConsultations: paid.length,
     },
     toTreat,
     upcoming: upcoming.slice(0, 8),

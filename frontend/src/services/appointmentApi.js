@@ -22,6 +22,17 @@ export const appointmentApi = {
     return { upcoming, history };
   },
 
+  // Ouvre la page de paiement Stripe : renvoie l'URL vers laquelle rediriger le patient
+  async pay(id) {
+    return (await request(`/${id}/pay`, { method: "POST" })).url;
+  },
+
+  // Au retour de Stripe : le serveur vérifie le paiement auprès de Stripe -> { appointment, pending }
+  async confirmPayment(id, sessionId) {
+    const data = await request(`/${id}/payment/confirm?session_id=${encodeURIComponent(sessionId)}`);
+    return { appointment: data.appointment, pending: data.pending };
+  },
+
   // action : "accept" | "decline" | "cancel" | "complete" -> { appointment, message }
   async act(id, action) {
     const data = await request(`/${id}`, { method: "PATCH", body: JSON.stringify({ action }) });

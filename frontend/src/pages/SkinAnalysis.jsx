@@ -207,18 +207,22 @@ export default function SkinAnalysis() {
                   ))}
                 </ul>
 
-                {/* Toujours affiché quand l'IA recommande un avis médical */}
-                {needsDoctor && (
-                  <>
-                    <button onClick={consultDoctor} className="btn-primary mt-6 w-full">
-                      <Stethoscope size={16} /> Consulter un médecin
-                    </button>
-                    {consultError && (
-                      <p className="mt-3 rounded-xl bg-coral-soft px-4 py-3 text-sm font-medium text-coral">
-                        {consultError}
-                      </p>
-                    )}
-                  </>
+                {/* Toujours affiché : le patient peut échanger avec un médecin même si le cas est simple */}
+                <button
+                  onClick={consultDoctor}
+                  className={`${needsDoctor ? "btn-primary" : "btn-ghost"} mt-6 w-full`}
+                >
+                  <Stethoscope size={16} /> {needsDoctor ? "Consulter un médecin" : "Discuter avec un médecin"}
+                </button>
+                {!needsDoctor && (
+                  <p className="mt-2 text-center text-xs text-brand-900/55">
+                    Un doute ? Vous pouvez quand même demander l'avis d'un médecin.
+                  </p>
+                )}
+                {consultError && (
+                  <p className="mt-3 rounded-xl bg-coral-soft px-4 py-3 text-sm font-medium text-coral">
+                    {consultError}
+                  </p>
                 )}
 
                 <p className="mt-5 text-xs leading-relaxed text-brand-900/50">
