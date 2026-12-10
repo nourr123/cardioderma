@@ -1,6 +1,7 @@
 const Appointment = require("../models/appointment");
 const ApiError = require("../utils/ApiError");
 const consultation = require("./consultation.service");
+const tariff = require("./tariff.service");
 
 const { roleOf, isId, sid } = consultation;
 
@@ -42,6 +43,9 @@ const serialize = (a) => ({
   endsAt: a.endsAt,
   durationMin: a.durationMin,
   note: a.note || "",
+  price: a.price || 0,
+  // "none" = gratuit ; sinon unpaid | paid | refunded | refund_failed
+  paymentStatus: (a.price || 0) > 0 ? a.paymentStatus || "unpaid" : "none",
   status: effectiveStatus(a),
   createdAt: a.createdAt,
 });
@@ -117,6 +121,9 @@ const create = async (user, conversationId, body = {}) => {
   };
   await assertFree(draft); // inutile de proposer un créneau déjà pris
 
+  // Tarif du médecin figé au moment de la proposition : un changement de tarif ne touche pas ce rendez-vous
+  const price = await tariff.getTarif(conv.medecin);
+
   const created = await Appointment.create({
     conversation: conv._id,
     patient: conv.patient,
@@ -126,6 +133,9 @@ const create = async (user, conversationId, body = {}) => {
     endsAt: draft.endsAt,
     durationMin,
     note: note || undefined,
+    price,
+    paymentStatus: price > 0 ? "unpaid" : "none",
+    stripeSessionId: "",
   });
 
   const appointment = serialize(await populate(Appointment.findById(created._id)));
@@ -182,13 +192,22 @@ const respond = async (user, appointmentId, action) => {
   }
 
   // Mise à jour conditionnelle : deux clics simultanés ne passent pas tous les deux
-  const updated = await populate(Appointment.findOneAndUpdate(filter, update, { new: true }));
+  const updated = await populate(Appointment.findOneAndUpdate(filter, update, { returnDocument: "after" }));
   if (!updated) throw new ApiError(409, "Ce rendez-vous a déjà été traité");
+
+  // Annulation d'un rendez-vous payé : remboursement automatique selon la règle (voir payment.service)
+  let result = updated;
+  if (action === "cancel" && updated.price > 0) {
+    const payment = require("./payment.service"); // chargé ici : payment.service dépend de ce fichier
+    const outcome = await payment.handleCancellation(updated, role);
+    if (outcome.note) message += ` ${outcome.note}`;
+    result = await populate(Appointment.findById(updated._id));
+  }
 
   const conv = await consultation.getConversationFor(user, sid(updated.conversation), { populate: false });
   const payload = await consultation.createMessage(conv, user, { type: "system", text: message });
 
-  return { appointment: serialize(updated), payload };
+  return { appointment: serialize(result), payload };
 };
 
 /* --------------------------------- Listes --------------------------------- */
@@ -215,4 +234,4 @@ const listMine = async (user) => {
   return { upcoming, history };
 };
 
-module.exports = { create, respond, listForConversation, listMine, DURATIONS };
+module.exports = { create, respond, listForConversation, listMine, serialize, populate, formatDate, DURATIONS };

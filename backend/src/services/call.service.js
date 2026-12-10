@@ -35,6 +35,16 @@ const getCallAccess = async (user, appointmentId, now = Date.now()) => {
 
   if (appt.status !== "confirme") throw new ApiError(409, "Ce rendez-vous n'est pas confirmé");
 
+  // Consultation payante : la salle ne s'ouvre qu'une fois le paiement reçu (patient ET médecin)
+  if ((appt.price || 0) > 0 && appt.paymentStatus !== "paid") {
+    throw new ApiError(
+      402,
+      role === "patient"
+        ? "Réglez la consultation avant de rejoindre la salle"
+        : "Le patient n'a pas encore réglé la consultation"
+    );
+  }
+
   const start = new Date(appt.startsAt).getTime();
   const end = new Date(appt.endsAt).getTime();
   if (now < start - OPENS_BEFORE_MS) {

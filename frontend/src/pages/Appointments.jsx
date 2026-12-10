@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { CalendarDays, Clock, MessageSquare } from "lucide-react";
 import Navbar from "../components/Navbar";
-import { AppointmentActions, AppointmentStatusBadge, JoinCallButton } from "../components/chat/AppointmentCard";
+import { AppointmentActions, AppointmentStatusBadge, JoinCallButton, PaymentBadge } from "../components/chat/AppointmentCard";
 import { fmtDateTime, personName } from "../components/chat/format";
 import { appointmentApi } from "../services/appointmentApi";
 import { getSocket } from "../services/socket";
@@ -33,6 +33,9 @@ function Row({ a, role, onAct, busy }) {
               <Clock size={12} /> {a.durationMin} min
               {a.proposedBy === role ? " · proposé par vous" : ""}
             </p>
+            <p className="mt-1.5">
+              <PaymentBadge appointment={a} />
+            </p>
             {a.note && <p className="mt-2 rounded-lg bg-brand-50 px-3 py-2 text-xs text-brand-900/70">{a.note}</p>}
           </div>
         </div>
@@ -40,7 +43,7 @@ function Row({ a, role, onAct, busy }) {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-brand-100 pt-3">
-        <JoinCallButton appointment={a} />
+        <JoinCallButton appointment={a} role={role} />
         <AppointmentActions appointment={a} role={role} onAct={onAct} busy={busy?.id === a.id ? busy.action : null} />
         <Link
           to={`/messages/${a.conversation}`}
@@ -57,6 +60,7 @@ export default function Appointments() {
   const user = readUser();
   const role = user?.role === "medecin" ? "medecin" : "patient";
 
+  const [params] = useSearchParams();
   const [data, setData] = useState({ upcoming: [], history: [] });
   const [tab, setTab] = useState("upcoming");
   const [loading, setLoading] = useState(true);
@@ -132,6 +136,12 @@ export default function Appointments() {
             </button>
           ))}
         </div>
+
+        {params.get("paiement") === "annule" && (
+          <p className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
+            Paiement annulé : aucun montant n'a été débité. Vous pouvez régler la consultation à tout moment avant l'heure du rendez-vous.
+          </p>
+        )}
 
         {error && <p className="mt-6 rounded-xl bg-coral-soft px-4 py-3 text-sm font-medium text-coral">{error}</p>}
 

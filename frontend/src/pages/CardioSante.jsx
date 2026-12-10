@@ -318,6 +318,11 @@ export default function CardioSante() {
                       </div>
                     </div>
                     <p className={`mt-4 rounded-2xl p-3 text-sm leading-relaxed ${niveau.bloc}`}>{CONSEILS[niveau.label]}</p>
+                    <p className="mt-2 text-xs text-brand-900/60">
+  {m.methode === "ia"
+    ? "Estimation par un modèle d’IA (régression logistique entraînée sur la base WESAD) : probabilité que votre signal ressemble à celui de personnes stressées."
+    : "Estimation par une formule fixe (modèle d’IA indisponible)."}
+</p>
                   </>
                 ) : (
                   <div className="mt-2 text-center">

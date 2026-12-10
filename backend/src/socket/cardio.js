@@ -56,6 +56,8 @@ const metriquesPropres = (d) => ({
   duree: fin(d.duree) ? d.duree : 0,
   mouvement: !!d.mouvement,
   mpu: mpuPropre(d.mpu),
+  methode: ["ia", "formule"].includes(d.methode) ? d.methode : null,
+  stress_formule: fin(d.stress_formule) ? d.stress_formule : null,
 });
 
 function initCardio(io) {

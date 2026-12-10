@@ -24,6 +24,7 @@ import Cart from "./pages/Cart";
 import CheckoutSuccess from "./pages/CheckoutSuccess";
 import DoctorPrescription from "./pages/DoctorPrescription";
 import Prescriptions from "./pages/Prescriptions";
+import PaymentResult from "./pages/PaymentResult";
 import CardioSante from "./pages/CardioSante";
 import CardioSession from "./pages/CardioSession";
 export default function App() {
@@ -62,6 +63,7 @@ export default function App() {
       <Route path="/marketplace" element={<PatientRoute><Marketplace /></PatientRoute>} />
       <Route path="/panier" element={<PatientRoute><Cart /></PatientRoute>} />
       <Route path="/commande/succes" element={<PatientRoute><CheckoutSuccess /></PatientRoute>} />
+      <Route path="/rendez-vous/paiement" element={<PaymentResult />} />
     </Routes>
   );
 }

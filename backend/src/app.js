@@ -23,7 +23,8 @@ app.use(
 
 // ⚠️ Webhook Stripe : corps BRUT, donc AVANT express.json()
 app.post("/api/orders/webhook", express.raw({ type: "application/json" }), orderCtrl.webhook);
-
+app.post("/api/payments/webhook", express.raw({ type: "application/json" }),
+  require("./controllers/payment.controller").webhook);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
