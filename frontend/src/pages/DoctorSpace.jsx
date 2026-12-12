@@ -5,6 +5,7 @@ import {
   CalendarDays,
   ClipboardList,
   Coins,
+  FileText,
   FolderOpen,
   MessageSquare,
   Search,
@@ -378,3 +379,6 @@ export default function DoctorSpace() {
     </div>
   );
 }
+
+
+
